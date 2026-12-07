@@ -3,7 +3,7 @@
 // Demo logins: demo@learnloop.dev / demo-admin@learnloop.dev / admin@learnloop.local — password "password123"
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
-import { runSeed } from './seed.js';
+import { runSeed, loadLessonVideos } from './seed.js';
 
 const mongo = await MongoMemoryServer.create();
 process.env.MONGO_URL = mongo.getUri('learnloop');
@@ -19,6 +19,7 @@ await runSeed({
     SAMPLE_VIDEO_URLS: process.env.SAMPLE_VIDEO_URLS ?? '',
   },
   log: (m) => console.log(`[seed] ${m}`),
+  lessonVideos: loadLessonVideos(),
 });
 await mongoose.disconnect();
 

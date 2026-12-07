@@ -3,6 +3,7 @@
 //   npm run seed:reset    → also wipe courses, enrollments and payments first
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
+import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { User } from './models/User.js';
 import { Course } from './models/Course.js';
@@ -117,7 +118,13 @@ async function upsertUser({ email, name, password, role, isDemo }) {
   );
 }
 
-export async function runSeed({ env = process.env, reset = false, log = () => {} } = {}) {
+/** Lesson videos generated for each seeded lesson (see project video-tools); { [slug]: { [lessonTitle]: { url, publicId, durationSec } } } */
+export function loadLessonVideos() {
+  const file = new URL('./data/lesson-videos.json', import.meta.url);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+}
+
+export async function runSeed({ env = process.env, reset = false, log = () => {}, lessonVideos = {} } = {}) {
   const adminEmail = requireEnv(env, 'ADMIN_EMAIL');
   const adminPassword = requireEnv(env, 'ADMIN_PASSWORD');
   const demoPassword = requireEnv(env, 'DEMO_PASSWORD');
@@ -138,16 +145,19 @@ export async function runSeed({ env = process.env, reset = false, log = () => {}
   log('Users ready: owner admin, demo admin (read-only), demo learner');
 
   let v = 0;
+  let own = 0;
   for (const c of COURSES) {
+    const videos = lessonVideos[slugify(c.title)] ?? {};
     const modules = c.modules.map(([title, lessons], i) => ({
       title,
       order: i,
-      lessons: lessons.map(([lessonTitle, minutes], j) => ({
-        title: lessonTitle,
-        order: j,
-        videoUrl: pool[v++ % pool.length],
-        durationSec: minutes * 60,
-      })),
+      lessons: lessons.map(([lessonTitle, minutes], j) => {
+        const video = videos[lessonTitle];
+        if (video?.url) own++;
+        return video?.url
+          ? { title: lessonTitle, order: j, videoUrl: video.url, videoPublicId: video.publicId ?? '', durationSec: video.durationSec ?? minutes * 60 }
+          : { title: lessonTitle, order: j, videoUrl: pool[v++ % pool.length], durationSec: minutes * 60 };
+      }),
     }));
     await Course.updateOne(
       { slug: slugify(c.title) },
@@ -158,7 +168,7 @@ export async function runSeed({ env = process.env, reset = false, log = () => {}
       { upsert: true }
     );
   }
-  log(`Courses ready: ${COURSES.length} published (${pool === FALLBACK_VIDEOS ? 'fallback' : 'your'} sample videos)`);
+  log(`Courses ready: ${COURSES.length} published — ${own} lessons with their own video, the rest use ${pool === FALLBACK_VIDEOS ? 'fallback' : 'your'} sample videos`);
 }
 
 // Run directly: node src/seed.js [--reset]
@@ -170,7 +180,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   }
   try {
     await mongoose.connect(url);
-    await runSeed({ reset: process.argv.includes('--reset'), log: console.log });
+    await runSeed({ reset: process.argv.includes('--reset'), log: console.log, lessonVideos: loadLessonVideos() });
     console.log('Seed complete ✔');
   } catch (err) {
     console.error(err.message);

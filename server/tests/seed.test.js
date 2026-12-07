@@ -45,6 +45,20 @@ describe('seed', () => {
     expect(await Course.countDocuments()).toBe(6);
   });
 
+  it('uses each lesson’s own uploaded video and real duration when a lesson video map is given', async () => {
+    const lessonVideos = {
+      'react-essentials-build-real-uis': {
+        'JSX without fear': { url: 'https://res.cloudinary.com/me/video/upload/jsx.mp4', publicId: 'learnloop/lessons/jsx', durationSec: 39 },
+      },
+    };
+    await runSeed({ env, lessonVideos });
+    const react = await Course.findOne({ slug: 'react-essentials-build-real-uis' });
+    const jsx = react.modules[0].lessons.find((l) => l.title === 'JSX without fear');
+    expect(jsx).toMatchObject({ videoUrl: 'https://res.cloudinary.com/me/video/upload/jsx.mp4', videoPublicId: 'learnloop/lessons/jsx', durationSec: 39 });
+    const other = react.modules[0].lessons.find((l) => l.title === 'Props and composition');
+    expect(other.videoUrl.startsWith('https://res.cloudinary.com/x/')).toBe(true); // falls back to SAMPLE_VIDEO_URLS
+  });
+
   it('refuses to run without admin credentials', async () => {
     await expect(runSeed({ env: { ...env, ADMIN_PASSWORD: '' } })).rejects.toThrow(/ADMIN_PASSWORD/);
   });
