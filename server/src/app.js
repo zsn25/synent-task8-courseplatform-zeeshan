@@ -8,6 +8,8 @@ import { authRouter } from './routes/auth.js';
 import { coursesRouter } from './routes/courses.js';
 import { adminCoursesRouter, uploadsRouter } from './routes/admin/courses.js';
 import { requireAuth, requireAdmin, blockDemoWrites } from './middleware/auth.js';
+import { enrollRouter } from './routes/enroll.js';
+import { webhooksRouter } from './routes/webhooks.js';
 
 /**
  * @param {object} deps
@@ -28,12 +30,16 @@ export function createApp({ config, mailer, payments, media } = {}) {
   app.use(helmet());
   app.use(cors({ origin: config?.CLIENT_URL, credentials: true }));
   app.use(cookieParser());
+
+  // Webhooks need the raw body for signature checks, so they mount before the JSON parser.
+  app.use('/api/webhooks', webhooksRouter());
   app.use(express.json({ limit: '1mb' }));
 
   const api = express.Router();
   api.get('/health', (req, res) => res.json({ ok: true }));
   api.use('/auth', authRouter({ isTest: config?.NODE_ENV === 'test' }));
   api.use('/courses', coursesRouter());
+  api.use('/enroll', enrollRouter());
 
   const admin = express.Router();
   admin.use(requireAuth, requireAdmin, blockDemoWrites);
