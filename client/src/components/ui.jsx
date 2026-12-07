@@ -34,7 +34,7 @@ export function EmptyState({ icon = '📭', title, children, action }) {
     <div className="card mx-auto max-w-lg px-6 py-12 text-center">
       <div className="mb-3 text-4xl" aria-hidden="true">{icon}</div>
       <h2 className="text-lg font-bold">{title}</h2>
-      {children && <p className="mt-2 text-slate-600">{children}</p>}
+      {children && <p className="mt-2 text-zinc-400">{children}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   );
@@ -45,18 +45,18 @@ export function Field({ label, error, id, hint, children }) {
     <div>
       <label htmlFor={id} className="label">{label}</label>
       {children}
-      {hint && !error && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
-      {error && <p className="mt-1 text-sm text-red-600" id={`${id}-error`}>{error}</p>}
+      {hint && !error && <p className="mt-1 text-xs text-zinc-500">{hint}</p>}
+      {error && <p className="mt-1 text-sm text-red-400" id={`${id}-error`}>{error}</p>}
     </div>
   );
 }
 
 export function Alert({ tone = 'info', children }) {
   const tones = {
-    info: 'border-brand-200 bg-brand-50 text-brand-700',
-    error: 'border-red-200 bg-red-50 text-red-700',
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    warning: 'border-amber-200 bg-amber-50 text-amber-800',
+    info: 'border-brand-500/30 bg-brand-500/10 text-brand-300',
+    error: 'border-red-500/30 bg-red-500/10 text-red-300',
+    success: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    warning: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
   };
   return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-lg border px-4 py-3 text-sm ${tones[tone]}`}>{children}</div>;
 }
@@ -96,7 +96,7 @@ export function Pagination({ page, pages, onChange }) {
   return (
     <nav className="mt-8 flex items-center justify-center gap-2" aria-label="Pagination">
       <button className="btn-secondary" disabled={page <= 1} onClick={() => onChange(page - 1)}>← Previous</button>
-      <span className="px-3 text-sm text-slate-600">Page {page} of {pages}</span>
+      <span className="px-3 text-sm text-zinc-400">Page {page} of {pages}</span>
       <button className="btn-secondary" disabled={page >= pages} onClick={() => onChange(page + 1)}>Next →</button>
     </nav>
   );
@@ -104,7 +104,7 @@ export function Pagination({ page, pages, onChange }) {
 
 export function BackLink({ to, children }) {
   return (
-    <Link to={to} className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-brand-600">
+    <Link to={to} className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-zinc-400 hover:text-brand-400">
       ← {children}
     </Link>
   );

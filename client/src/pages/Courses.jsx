@@ -54,8 +54,9 @@ export default function Courses() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <header className="mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight">Explore courses</h1>
-        <p className="mt-1 text-slate-600">Practical, project-based courses. Learn at your own pace.</p>
+        <span className="eyebrow">Catalog</span>
+        <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">Explore courses</h1>
+        <p className="mt-1 text-zinc-400">Practical, project-based courses. Learn at your own pace.</p>
       </header>
 
       <div className="card mb-8 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
@@ -89,7 +90,7 @@ export default function Courses() {
 
       {data && data.items.length > 0 && (
         <>
-          <p className="mb-4 text-sm text-slate-500" aria-live="polite">{data.total} course{data.total === 1 ? '' : 's'} found</p>
+          <p className="mb-4 text-sm text-zinc-500" aria-live="polite">{data.total} course{data.total === 1 ? '' : 's'} found</p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {data.items.map((c) => <CourseCard key={c._id} course={c} />)}
           </div>

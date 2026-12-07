@@ -47,7 +47,7 @@ export default function AdminCourses() {
       {data?.items.length > 0 && (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wide text-zinc-500">
               <tr>
                 <th className="px-4 py-3">Course</th>
                 <th className="px-4 py-3">Price</th>
@@ -56,17 +56,17 @@ export default function AdminCourses() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/5">
               {data.items.map((c) => (
                 <tr key={c._id}>
                   <td className="px-4 py-3">
                     <p className="font-semibold">{c.title}</p>
-                    <p className="text-xs text-slate-500">{c.category} · {c.level}</p>
+                    <p className="text-xs text-zinc-500">{c.category} · {c.level}</p>
                   </td>
                   <td className="px-4 py-3">{formatINR(c.price)}</td>
                   <td className="px-4 py-3">{c.lessonCount}</td>
                   <td className="px-4 py-3">
-                    <span className={`badge ${c.isPublished ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                    <span className={`badge ${c.isPublished ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/10 text-zinc-400'}`}>
                       {c.isPublished ? 'Published' : 'Draft'}
                     </span>
                   </td>

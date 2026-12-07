@@ -142,8 +142,8 @@ export default function CourseEditor() {
           <h2 className="text-lg font-bold">{isNew ? 'New course' : 'Course details'}</h2>
           {course && (
             <div className="flex flex-wrap gap-2">
-              <span className={`badge ${course.isPublished ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>{course.isPublished ? 'Published' : 'Draft'}</span>
-              {course.isPublished && <Link to={`/courses/${course.slug}`} className="text-sm font-semibold text-brand-600 hover:underline">View page ↗</Link>}
+              <span className={`badge ${course.isPublished ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/10 text-zinc-400'}`}>{course.isPublished ? 'Published' : 'Draft'}</span>
+              {course.isPublished && <Link to={`/courses/${course.slug}`} className="text-sm font-semibold text-brand-400 hover:underline">View page ↗</Link>}
             </div>
           )}
         </div>
@@ -174,7 +174,7 @@ export default function CourseEditor() {
           </div>
           <div>
             <span className="label">Thumbnail</span>
-            <div className="overflow-hidden rounded-xl border border-slate-200">
+            <div className="overflow-hidden rounded-xl border border-white/10">
               <CourseThumb course={{ ...form, title: form.title || 'Course title' }} />
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -187,7 +187,7 @@ export default function CourseEditor() {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-between gap-3 border-t border-slate-100 pt-5">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-white/5 pt-5">
           <div className="flex gap-2">
             {course && (
               <button type="button" className="btn-secondary" onClick={() => mutate(() => api.patch(`/admin/courses/${id}/publish`, { isPublished: !course.isPublished }), course.isPublished ? 'Unpublished' : 'Published')}>
@@ -206,7 +206,7 @@ export default function CourseEditor() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-lg font-bold">Curriculum</h2>
-              <p className="text-sm text-slate-600">{course.modules.length} modules · {course.modules.reduce((n, m) => n + m.lessons.length, 0)} lessons</p>
+              <p className="text-sm text-zinc-400">{course.modules.length} modules · {course.modules.reduce((n, m) => n + m.lessons.length, 0)} lessons</p>
             </div>
           </div>
 
@@ -261,7 +261,7 @@ function ModuleCard({ courseId, module: m, index, total, mutate, onMove, onMoveL
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 bg-white/[0.03] px-4 py-3">
         {editing ? (
           <form
             className="flex flex-1 gap-2"
@@ -275,7 +275,7 @@ function ModuleCard({ courseId, module: m, index, total, mutate, onMove, onMoveL
             <button type="button" className="btn-ghost px-3" onClick={() => { setEditing(false); setTitle(m.title); }}>Cancel</button>
           </form>
         ) : (
-          <h3 className="font-bold"><span className="mr-2 text-slate-400">{index + 1}.</span>{m.title}</h3>
+          <h3 className="font-bold"><span className="mr-2 text-zinc-500">{index + 1}.</span>{m.title}</h3>
         )}
         {!editing && (
           <div className="flex gap-1">
@@ -293,11 +293,11 @@ function ModuleCard({ courseId, module: m, index, total, mutate, onMove, onMoveL
         )}
       </div>
 
-      <ul className="divide-y divide-slate-100">
+      <ul className="divide-y divide-white/5">
         {m.lessons.map((l, li) => (
           <LessonRow key={l._id} lesson={l} base={`${base}/lessons/${l._id}`} mutate={mutate} first={li === 0} last={li === m.lessons.length - 1} onMove={(dir) => onMoveLesson(li, dir)} />
         ))}
-        {m.lessons.length === 0 && <li className="px-4 py-3 text-sm text-slate-500">No lessons yet.</li>}
+        {m.lessons.length === 0 && <li className="px-4 py-3 text-sm text-zinc-500">No lessons yet.</li>}
       </ul>
       <LessonForm submitLabel="+ Add lesson" onSubmit={(body) => mutate(() => api.post(`${base}/lessons`, body), 'Lesson added')} />
     </div>
@@ -308,7 +308,7 @@ function LessonRow({ lesson: l, base, mutate, first, last, onMove }) {
   const [editing, setEditing] = useState(false);
   if (editing) {
     return (
-      <li className="bg-brand-50/40">
+      <li className="bg-brand-500/5">
         <LessonForm
           initial={l}
           submitLabel="Save lesson"
@@ -326,8 +326,8 @@ function LessonRow({ lesson: l, base, mutate, first, last, onMove }) {
     <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
       <div className="min-w-0">
         <p className="font-medium">{l.title}</p>
-        <p className="text-xs text-slate-500">
-          {l.videoUrl ? <span className="text-emerald-600">● Video ready</span> : <span className="text-amber-600">● No video</span>} · {formatDuration(l.durationSec)}
+        <p className="text-xs text-zinc-500">
+          {l.videoUrl ? <span className="text-emerald-400">● Video ready</span> : <span className="text-amber-400">● No video</span>} · {formatDuration(l.durationSec)}
         </p>
       </div>
       <div className="flex gap-1">
@@ -376,7 +376,7 @@ function LessonForm({ initial, submitLabel, onSubmit, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-3 border-t border-slate-100 p-4">
+    <form onSubmit={submit} className="space-y-3 border-t border-white/5 p-4">
       <div className="flex flex-wrap gap-2">
         <label className="sr-only" htmlFor={`lesson-title-${initial?._id ?? 'new'}`}>Lesson title</label>
         <input id={`lesson-title-${initial?._id ?? 'new'}`} className="input min-w-48 flex-1" placeholder="Lesson title" value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -388,18 +388,18 @@ function LessonForm({ initial, submitLabel, onSubmit, onCancel }) {
         {onCancel && <button type="button" className="btn-ghost" onClick={onCancel}>Cancel</button>}
       </div>
       {progress !== null && (
-        <div className="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Video upload progress">
+        <div className="h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Video upload progress">
           <div className="h-full bg-brand-500 transition-all" style={{ width: `${progress}%` }} />
         </div>
       )}
-      {video.url && progress === null && <p className="truncate text-xs text-emerald-700">✓ Video attached ({formatDuration(video.durationSec)})</p>}
+      {video.url && progress === null && <p className="truncate text-xs text-emerald-300">✓ Video attached ({formatDuration(video.durationSec)})</p>}
     </form>
   );
 }
 
 function IconBtn({ label, onClick, disabled, danger, children }) {
   return (
-    <button type="button" title={label} aria-label={label} onClick={onClick} disabled={disabled} className={`grid h-8 w-8 place-items-center rounded-md text-sm transition disabled:opacity-30 ${danger ? 'text-red-600 hover:bg-red-50' : 'text-slate-600 hover:bg-slate-200'}`}>
+    <button type="button" title={label} aria-label={label} onClick={onClick} disabled={disabled} className={`grid h-8 w-8 place-items-center rounded-md text-sm transition disabled:opacity-30 ${danger ? 'text-red-400 hover:bg-red-500/10' : 'text-zinc-400 hover:bg-white/15'}`}>
       {children}
     </button>
   );

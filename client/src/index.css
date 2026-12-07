@@ -1,56 +1,133 @@
 @import 'tailwindcss';
 
+/* ============================================================
+   LearnLoop design system — dark, bold, warm glow
+   ============================================================ */
+
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --color-brand-50: #f3f1ff;
-  --color-brand-100: #e8e4ff;
-  --color-brand-200: #d3ccff;
-  --color-brand-500: #6d5dfc;
-  --color-brand-600: #5a48f0;
-  --color-brand-700: #4a39d6;
-  --color-ink: #0f172a;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm "ember" brand scale */
+  --color-brand-50: #fff4ed;
+  --color-brand-100: #ffe5d4;
+  --color-brand-200: #ffc6a8;
+  --color-brand-300: #ff9f70;
+  --color-brand-400: #ff7a45;
+  --color-brand-500: #ff5a1f;
+  --color-brand-600: #e8440d;
+  --color-brand-700: #c0350a;
+  --color-ink: #050506;
+  --color-surface: #0d0d10;
+  --color-surface-2: #141418;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee 40s linear infinite reverse;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
   }
   body {
-    @apply bg-slate-50 text-ink antialiased;
+    @apply bg-ink font-sans text-zinc-100 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-500/40 text-white;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    @apply outline-2 outline-offset-2 outline-brand-400;
   }
 }
 
+/* ---------- Buttons ---------- */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-brand-500 text-white hover:bg-brand-600 shadow-sm shadow-brand-500/30;
+  @apply btn bg-gradient-to-b from-brand-400 to-brand-600 text-white shadow-[0_0_0_1px_rgba(255,122,69,0.5),0_8px_30px_-6px_rgba(255,90,31,0.6)] hover:shadow-[0_0_0_1px_rgba(255,159,112,0.8),0_10px_40px_-4px_rgba(255,90,31,0.8)] hover:-translate-y-0.5;
 }
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-ink hover:border-brand-500 hover:text-brand-600;
+  @apply btn border border-white/15 bg-white/[0.04] text-zinc-100 backdrop-blur hover:border-brand-400/60 hover:bg-white/[0.08] hover:text-white;
 }
 @utility btn-ghost {
-  @apply btn text-slate-600 hover:bg-slate-100 hover:text-ink;
+  @apply btn text-zinc-400 hover:bg-white/[0.06] hover:text-white;
 }
 @utility btn-danger {
-  @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+  @apply btn border border-red-500/30 bg-red-500/5 text-red-400 hover:bg-red-500/15;
 }
+
+/* ---------- Surfaces ---------- */
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-2xl border border-white/[0.08] bg-surface shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)];
+}
+@utility glass {
+  @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
 }
 @utility input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none aria-[invalid=true]:border-red-400;
+  @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-brand-400/70 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/15 focus:outline-none aria-[invalid=true]:border-red-400;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-medium text-slate-700;
+  @apply mb-1.5 block text-sm font-medium text-zinc-300;
 }
 @utility badge {
   @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
 }
 
+/* Small bracketed section label, e.g. [ COURSES ] */
+@utility eyebrow {
+  @apply relative inline-flex items-center gap-2 border border-brand-500/30 bg-brand-500/[0.06] px-3 py-1 font-display text-[11px] font-medium uppercase tracking-[0.22em] text-brand-300;
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-brand-200 via-brand-400 to-brand-600 bg-clip-text text-transparent;
+}
+
+/* Subtle engineering grid used behind hero sections */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* ---------- Motion ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes shimmer {
   from {
     background-position: 200% 0;
@@ -61,9 +138,14 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #eef0f5 0%, #e2e6ee 50%, #eef0f5 100%);
+  background: linear-gradient(90deg, #121216 0%, #1c1c22 50%, #121216 100%);
   background-size: 200% 100%;
   animation: shimmer 1.2s ease-in-out infinite;
+}
+
+/* Edges of marquees fade into the background */
+.mask-x {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,6 +153,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

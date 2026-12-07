@@ -27,9 +27,9 @@ export default function Dashboard() {
         {cards
           ? cards.map(([label, value, sub, to]) => (
               <Link key={label} to={to} className="card p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-                <p className="text-sm font-medium text-slate-500">{label}</p>
+                <p className="text-sm font-medium text-zinc-500">{label}</p>
                 <p className="mt-2 text-3xl font-extrabold">{value}</p>
-                <p className="mt-1 text-xs text-slate-500">{sub}</p>
+                <p className="mt-1 text-xs text-zinc-500">{sub}</p>
               </Link>
             ))
           : [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28" />)}
@@ -37,7 +37,7 @@ export default function Dashboard() {
       <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
           <h2 className="font-bold">Create a new course</h2>
-          <p className="text-sm text-slate-600">Add details, then modules, lessons and videos. Publish when it's ready.</p>
+          <p className="text-sm text-zinc-400">Add details, then modules, lessons and videos. Publish when it's ready.</p>
         </div>
         <Link to="/admin/courses/new" className="btn-primary">+ New course</Link>
       </div>

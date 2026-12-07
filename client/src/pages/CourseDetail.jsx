@@ -96,12 +96,12 @@ export default function CourseDetail() {
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-semibold text-brand-600">{course.category}</span>
+            <span className="font-semibold text-brand-400">{course.category}</span>
             <LevelBadge level={course.level} />
           </div>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{course.title}</h1>
-          <p className="mt-4 whitespace-pre-line text-lg text-slate-700">{course.description}</p>
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 whitespace-pre-line text-lg text-zinc-300">{course.description}</p>
+          <p className="mt-4 text-sm text-zinc-500">
             {course.modules.length} modules · {course.lessonCount} lessons · {formatDuration(course.totalDurationSec)} total · Updated {formatDate(course.updatedAt)}
           </p>
 
@@ -111,19 +111,19 @@ export default function CourseDetail() {
               <details key={m._id} className="card group overflow-hidden" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-semibold">
                   <span>
-                    <span className="mr-2 text-slate-400">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mr-2 text-zinc-500">{String(i + 1).padStart(2, '0')}</span>
                     {m.title}
                   </span>
-                  <span className="shrink-0 text-sm font-normal text-slate-500">{m.lessons.length} lessons</span>
+                  <span className="shrink-0 text-sm font-normal text-zinc-500">{m.lessons.length} lessons</span>
                 </summary>
-                <ul className="border-t border-slate-100">
+                <ul className="border-t border-white/5">
                   {m.lessons.map((l) => (
                     <li key={l._id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                       <span className="flex items-center gap-2"><span aria-hidden="true">▶</span>{l.title}</span>
-                      <span className="text-slate-500">{formatDuration(l.durationSec)}</span>
+                      <span className="text-zinc-500">{formatDuration(l.durationSec)}</span>
                     </li>
                   ))}
-                  {m.lessons.length === 0 && <li className="px-5 py-3 text-sm text-slate-500">Lessons coming soon</li>}
+                  {m.lessons.length === 0 && <li className="px-5 py-3 text-sm text-zinc-500">Lessons coming soon</li>}
                 </ul>
               </details>
             ))}
@@ -134,15 +134,15 @@ export default function CourseDetail() {
           <div className="card overflow-hidden">
             <CourseThumb course={course} />
             <div className="space-y-4 p-5">
-              <div className={`text-3xl font-extrabold ${course.price ? '' : 'text-emerald-600'}`}>{formatINR(course.price)}</div>
+              <div className={`text-3xl font-extrabold ${course.price ? '' : 'text-emerald-400'}`}>{formatINR(course.price)}</div>
               {cta}
-              <ul className="space-y-2 text-sm text-slate-600">
+              <ul className="space-y-2 text-sm text-zinc-400">
                 <li>✓ {course.lessonCount} video lessons</li>
                 <li>✓ Track your progress lesson by lesson</li>
                 <li>✓ Lifetime access after enrolling</li>
               </ul>
               {course.price > 0 && !enrolled && (
-                <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+                <p className="rounded-lg bg-amber-500/10 p-3 text-xs text-amber-300">
                   Payments run in <strong>Razorpay test mode</strong> — use a Razorpay test card. No real money is charged.
                 </p>
               )}

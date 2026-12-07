@@ -8,7 +8,7 @@ import CourseEditor from './CourseEditor.jsx';
 import { AdminEnrollments, AdminUsers } from './AdminTables.jsx';
 
 const link = ({ isActive }) =>
-  `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'bg-brand-500 text-white' : 'text-slate-600 hover:bg-slate-100'}`;
+  `whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'bg-brand-500 text-white' : 'text-zinc-400 hover:bg-white/10'}`;
 
 export default function AdminApp() {
   const { user } = useAuth();

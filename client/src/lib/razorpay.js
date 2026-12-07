@@ -35,7 +35,7 @@ export async function openCheckout({ keyId, orderId, amount, currency, title, us
       name: 'LearnLoop',
       description: title,
       prefill: { name: user?.name, email: user?.email },
-      theme: { color: '#6d5dfc' },
+      theme: { color: '#ff5a1f' },
       handler: (res) =>
         resolve({ orderId: res.razorpay_order_id, paymentId: res.razorpay_payment_id, signature: res.razorpay_signature }),
       modal: { ondismiss: () => reject({ dismissed: true, lastFailure }) },

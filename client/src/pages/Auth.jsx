@@ -13,10 +13,10 @@ function AuthCard({ title, subtitle, children, footer }) {
     <div className="mx-auto flex max-w-md flex-col px-4 py-12 sm:py-16">
       <div className="card p-6 sm:p-8">
         <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-1 text-slate-600">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-zinc-400">{subtitle}</p>}
         <div className="mt-6">{children}</div>
       </div>
-      {footer && <p className="mt-6 text-center text-sm text-slate-600">{footer}</p>}
+      {footer && <p className="mt-6 text-center text-sm text-zinc-400">{footer}</p>}
     </div>
   );
 }
@@ -90,7 +90,7 @@ export function Login() {
     <AuthCard
       title="Welcome back"
       subtitle="Log in to continue learning."
-      footer={<>New to LearnLoop? <Link to="/register" className="font-semibold text-brand-600 hover:underline">Create an account</Link></>}
+      footer={<>New to LearnLoop? <Link to="/register" className="font-semibold text-brand-400 hover:underline">Create an account</Link></>}
     >
       {unverifiedEmail && (
         <div className="mb-4">
@@ -107,7 +107,7 @@ export function Login() {
           <input className="input" type="password" autoComplete="current-password" {...form.bind('password')} />
         </Field>
         <div className="flex justify-end">
-          <Link to="/forgot-password" className="text-sm font-medium text-brand-600 hover:underline">Forgot password?</Link>
+          <Link to="/forgot-password" className="text-sm font-medium text-brand-400 hover:underline">Forgot password?</Link>
         </div>
         <SubmitButton busy={busy}>Log in</SubmitButton>
       </form>
@@ -118,8 +118,8 @@ export function Login() {
 
 function DemoLogins() {
   return (
-    <details className="mt-6 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
-      <summary className="cursor-pointer font-semibold text-ink">Just looking around? Use a demo account</summary>
+    <details className="mt-6 rounded-lg bg-white/[0.03] p-4 text-sm text-zinc-400">
+      <summary className="cursor-pointer font-semibold text-white">Just looking around? Use a demo account</summary>
       <p className="mt-2">The demo logins are listed in the project README. The demo admin can see the whole admin panel in read-only mode.</p>
     </details>
   );
@@ -156,7 +156,7 @@ export function Register() {
     <AuthCard
       title="Create your account"
       subtitle="Start learning in under a minute."
-      footer={<>Already have an account? <Link to="/login" className="font-semibold text-brand-600 hover:underline">Log in</Link></>}
+      footer={<>Already have an account? <Link to="/login" className="font-semibold text-brand-400 hover:underline">Log in</Link></>}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <Field label="Full name" id="name" error={form.errors.name}>
@@ -202,13 +202,13 @@ export function CheckEmail() {
   const email = state?.email;
   return (
     <AuthCard title="Check your email 📬">
-      <p className="text-slate-700">
+      <p className="text-zinc-300">
         We sent a verification link to {email ? <strong>{email}</strong> : 'your email address'}. Click it to activate your account.
       </p>
       <div className="mt-4">
         <Alert tone="warning">Can't find it? Check your <strong>Spam</strong> or <strong>Promotions</strong> folder — new senders often land there.</Alert>
       </div>
-      {email && <p className="mt-4 text-sm text-slate-600">Still nothing? <ResendLink email={email} /></p>}
+      {email && <p className="mt-4 text-sm text-zinc-400">Still nothing? <ResendLink email={email} /></p>}
       <Link to="/login" className="btn-secondary mt-6 w-full">Back to log in</Link>
     </AuthCard>
   );
@@ -238,7 +238,7 @@ export function VerifyEmail() {
   return (
     <AuthCard title="Email verification">
       {status === 'verifying' && (
-        <p className="flex items-center gap-2 text-slate-700"><Spinner className="h-4 w-4" /> Verifying your email…</p>
+        <p className="flex items-center gap-2 text-zinc-300"><Spinner className="h-4 w-4" /> Verifying your email…</p>
       )}
       {status === 'done' && (
         <>
@@ -249,7 +249,7 @@ export function VerifyEmail() {
       {status === 'error' && (
         <>
           <Alert tone="error">{message}</Alert>
-          <p className="mt-4 text-sm text-slate-600">Links expire after 24 hours and work only once. Log in to request a new one.</p>
+          <p className="mt-4 text-sm text-zinc-400">Links expire after 24 hours and work only once. Log in to request a new one.</p>
           <Link to="/login" className="btn-secondary mt-6 w-full">Go to log in</Link>
         </>
       )}
@@ -282,7 +282,7 @@ export function ForgotPassword() {
     <AuthCard
       title="Forgot your password?"
       subtitle="We'll email you a link to set a new one."
-      footer={<Link to="/login" className="font-semibold text-brand-600 hover:underline">Back to log in</Link>}
+      footer={<Link to="/login" className="font-semibold text-brand-400 hover:underline">Back to log in</Link>}
     >
       {sent ? (
         <Alert tone="success">If an account exists for that email, a reset link is on its way. It expires in 1 hour — check spam too.</Alert>

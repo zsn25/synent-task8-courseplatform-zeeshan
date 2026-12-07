@@ -7,10 +7,10 @@ import { Alert, EmptyState, Skeleton } from '../components/ui.jsx';
 export function ProgressBar({ value, label = true }) {
   return (
     <div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress">
+      <div className="h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress">
         <div className={`h-full rounded-full transition-all ${value === 100 ? 'bg-emerald-500' : 'bg-brand-500'}`} style={{ width: `${value}%` }} />
       </div>
-      {label && <p className="mt-1.5 text-xs font-medium text-slate-500">{value === 100 ? 'Completed 🎉' : `${value}% complete`}</p>}
+      {label && <p className="mt-1.5 text-xs font-medium text-zinc-500">{value === 100 ? 'Completed 🎉' : `${value}% complete`}</p>}
     </div>
   );
 }
@@ -26,7 +26,7 @@ export default function MyCourses() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-extrabold tracking-tight">My learning</h1>
-      <p className="mt-1 text-slate-600">Pick up where you left off.</p>
+      <p className="mt-1 text-zinc-400">Pick up where you left off.</p>
 
       <div className="mt-8">
         {error && <Alert tone="error">{error}</Alert>}
@@ -47,7 +47,7 @@ export default function MyCourses() {
                 <CourseThumb course={c} />
                 <div className="flex flex-1 flex-col gap-3 p-4">
                   <h2 className="font-bold">{c.title}</h2>
-                  <p className="text-sm text-slate-500">{c.lessonCount} lessons</p>
+                  <p className="text-sm text-zinc-500">{c.lessonCount} lessons</p>
                   <div className="mt-auto"><ProgressBar value={c.progress} /></div>
                   <Link
                     to={`/learn/${c.slug}${c.lastLessonId ? `?lesson=${c.lastLessonId}` : ''}`}

@@ -36,7 +36,9 @@ export default function Learn() {
   const completed = new Set(data?.completedLessons ?? []);
   const isDone = current && completed.has(current._id);
 
-  useEffect(() => setEnded(false), [current?._id]);
+  useEffect(() => {
+    setEnded(false);
+  }, [current?._id]);
 
   const go = (lesson) => {
     setParams({ lesson: lesson._id }, { replace: false });
@@ -86,7 +88,7 @@ export default function Learn() {
     <nav aria-label="Course lessons" className="space-y-5">
       {data.course.modules.map((m, mi) => (
         <div key={m._id}>
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-zinc-500">
             {mi + 1}. {m.title}
           </h3>
           <ul className="space-y-1">
@@ -98,13 +100,13 @@ export default function Learn() {
                   <button
                     onClick={() => go(l)}
                     aria-current={active ? 'true' : undefined}
-                    className={`flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${active ? 'bg-brand-50 font-semibold text-brand-700' : 'hover:bg-slate-100'}`}
+                    className={`flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${active ? 'bg-brand-500/10 font-semibold text-brand-300' : 'hover:bg-white/10'}`}
                   >
-                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] ${done ? 'bg-emerald-500 text-white' : 'border border-slate-300'}`} aria-hidden="true">
+                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] ${done ? 'bg-emerald-500 text-white' : 'border border-white/15'}`} aria-hidden="true">
                       {done ? '✓' : ''}
                     </span>
                     <span className="flex-1">{l.title}</span>
-                    <span className="shrink-0 text-xs text-slate-400">{formatDuration(l.durationSec)}</span>
+                    <span className="shrink-0 text-xs text-zinc-500">{formatDuration(l.durationSec)}</span>
                     <span className="sr-only">{done ? '(completed)' : ''}</span>
                   </button>
                 </li>
@@ -120,11 +122,11 @@ export default function Learn() {
     <div className="mx-auto max-w-7xl px-4 py-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <Link to="/my-courses" className="text-sm font-medium text-slate-500 hover:text-brand-600">← My learning</Link>
+          <Link to="/my-courses" className="text-sm font-medium text-zinc-500 hover:text-brand-400">← My learning</Link>
           <h1 className="truncate text-xl font-extrabold sm:text-2xl">{data.course.title}</h1>
         </div>
         <div className="w-full sm:w-64">
-          {data.enrolled ? <ProgressBar value={data.progress} /> : <span className="badge bg-amber-50 text-amber-800">Admin preview</span>}
+          {data.enrolled ? <ProgressBar value={data.progress} /> : <span className="badge bg-amber-500/10 text-amber-300">Admin preview</span>}
         </div>
       </div>
 
@@ -141,13 +143,13 @@ export default function Learn() {
                 Your browser does not support HTML5 video.
               </video>
             ) : (
-              <div className="grid aspect-video place-items-center text-slate-300">Video coming soon</div>
+              <div className="grid aspect-video place-items-center text-zinc-600">Video coming soon</div>
             )}
           </div>
 
           <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-sm text-slate-500">Lesson {index + 1} of {lessons.length} · {current.moduleTitle}</p>
+              <p className="text-sm text-zinc-500">Lesson {index + 1} of {lessons.length} · {current.moduleTitle}</p>
               <h2 className="text-2xl font-bold">{current.title}</h2>
             </div>
             <button className={isDone ? 'btn-secondary' : 'btn-primary'} onClick={() => toggleComplete()} disabled={saving} aria-pressed={Boolean(isDone)}>
@@ -160,7 +162,7 @@ export default function Learn() {
             <div className="mt-5"><Alert tone="success">Nice! Up next: <strong>{next.title}</strong> <button className="ml-2 font-semibold underline" onClick={() => go(next)}>Play next →</button></Alert></div>
           )}
 
-          <div className="mt-6 flex justify-between gap-3 border-t border-slate-200 pt-5">
+          <div className="mt-6 flex justify-between gap-3 border-t border-white/10 pt-5">
             <button className="btn-secondary" disabled={!prev} onClick={() => go(prev)}>← Previous</button>
             <button className="btn-secondary" disabled={!next} onClick={() => go(next)}>Next →</button>
           </div>
