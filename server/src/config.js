@@ -21,11 +21,12 @@ function makeSchema(nodeEnv) {
     TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
     AUTH_RATE_LIMIT: z.coerce.number().int().positive().optional(),
 
-    // Email (Brevo SMTP)
-    SMTP_HOST: external(z.string().min(1)),
+    // Email: Brevo HTTPS API (preferred) or any SMTP server. Production needs one of them.
+    BREVO_API_KEY: z.string().min(1).optional(),
+    SMTP_HOST: z.string().min(1).optional(),
     SMTP_PORT: z.coerce.number().default(587),
-    SMTP_USER: external(z.string().min(1)),
-    SMTP_PASS: external(z.string().min(1)),
+    SMTP_USER: z.string().min(1).optional(),
+    SMTP_PASS: z.string().min(1).optional(),
     MAIL_FROM: external(z.string().min(1)),
 
     // Razorpay (test mode)
@@ -37,6 +38,9 @@ function makeSchema(nodeEnv) {
     CLOUDINARY_CLOUD_NAME: external(z.string().min(1)),
     CLOUDINARY_API_KEY: external(z.string().min(1)),
     CLOUDINARY_API_SECRET: external(z.string().min(1)),
+  }).refine((c) => !isProd || c.BREVO_API_KEY || (c.SMTP_HOST && c.SMTP_USER && c.SMTP_PASS), {
+    message: 'Set BREVO_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS so the app can send emails',
+    path: ['BREVO_API_KEY'],
   });
 }
 
