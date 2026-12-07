@@ -1,0 +1,204 @@
+{
+  "modern-javascript-from-zero": {
+    "Why JavaScript?": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649741/learnloop/lessons/modern-javascript-from-zero/01-why-javascript.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/01-why-javascript",
+      "durationSec": 38
+    },
+    "Your first script": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649743/learnloop/lessons/modern-javascript-from-zero/02-your-first-script.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/02-your-first-script",
+      "durationSec": 36
+    },
+    "Variables and types": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649744/learnloop/lessons/modern-javascript-from-zero/03-variables-and-types.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/03-variables-and-types",
+      "durationSec": 37
+    },
+    "Arrays in practice": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649746/learnloop/lessons/modern-javascript-from-zero/04-arrays-in-practice.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/04-arrays-in-practice",
+      "durationSec": 36
+    },
+    "Objects explained": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649747/learnloop/lessons/modern-javascript-from-zero/05-objects-explained.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/05-objects-explained",
+      "durationSec": 36
+    },
+    "Selecting elements": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649748/learnloop/lessons/modern-javascript-from-zero/06-selecting-elements.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/06-selecting-elements",
+      "durationSec": 37
+    },
+    "Handling clicks and forms": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649750/learnloop/lessons/modern-javascript-from-zero/07-handling-clicks-and-forms.mp4",
+      "publicId": "learnloop/lessons/modern-javascript-from-zero/07-handling-clicks-and-forms",
+      "durationSec": 39
+    }
+  },
+  "react-essentials-build-real-uis": {
+    "JSX without fear": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649751/learnloop/lessons/react-essentials-build-real-uis/01-jsx-without-fear.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/01-jsx-without-fear",
+      "durationSec": 39
+    },
+    "Props and composition": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649753/learnloop/lessons/react-essentials-build-real-uis/02-props-and-composition.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/02-props-and-composition",
+      "durationSec": 37
+    },
+    "Lists and keys": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649754/learnloop/lessons/react-essentials-build-real-uis/03-lists-and-keys.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/03-lists-and-keys",
+      "durationSec": 35
+    },
+    "useState deep dive": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649756/learnloop/lessons/react-essentials-build-real-uis/04-usestate-deep-dive.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/04-usestate-deep-dive",
+      "durationSec": 37
+    },
+    "Fetching data with useEffect": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649757/learnloop/lessons/react-essentials-build-real-uis/05-fetching-data-with-useeffect.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/05-fetching-data-with-useeffect",
+      "durationSec": 38
+    },
+    "Forms that feel good": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649758/learnloop/lessons/react-essentials-build-real-uis/06-forms-that-feel-good.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/06-forms-that-feel-good",
+      "durationSec": 37
+    },
+    "Deploying your app": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649760/learnloop/lessons/react-essentials-build-real-uis/07-deploying-your-app.mp4",
+      "publicId": "learnloop/lessons/react-essentials-build-real-uis/07-deploying-your-app",
+      "durationSec": 39
+    }
+  },
+  "node-js-apis-with-express": {
+    "How HTTP really works": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649761/learnloop/lessons/node-js-apis-with-express/01-how-http-really-works.mp4",
+      "publicId": "learnloop/lessons/node-js-apis-with-express/01-how-http-really-works",
+      "durationSec": 41
+    },
+    "Your first Express route": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649762/learnloop/lessons/node-js-apis-with-express/02-your-first-express-route.mp4",
+      "publicId": "learnloop/lessons/node-js-apis-with-express/02-your-first-express-route",
+      "durationSec": 38
+    },
+    "Modelling data in MongoDB": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649764/learnloop/lessons/node-js-apis-with-express/03-modelling-data-in-mongodb.mp4",
+      "publicId": "learnloop/lessons/node-js-apis-with-express/03-modelling-data-in-mongodb",
+      "durationSec": 37
+    },
+    "Validating input": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649765/learnloop/lessons/node-js-apis-with-express/04-validating-input.mp4",
+      "publicId": "learnloop/lessons/node-js-apis-with-express/04-validating-input",
+      "durationSec": 38
+    },
+    "Auth with JWT cookies": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649766/learnloop/lessons/node-js-apis-with-express/05-auth-with-jwt-cookies.mp4",
+      "publicId": "learnloop/lessons/node-js-apis-with-express/05-auth-with-jwt-cookies",
+      "durationSec": 37
+    },
+    "Testing your API": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649768/learnloop/lessons/node-js-apis-with-express/06-testing-your-api.mp4",
+      "publicId": "learnloop/lessons/node-js-apis-with-express/06-testing-your-api",
+      "durationSec": 38
+    }
+  },
+  "python-for-data-analysis": {
+    "Setting up notebooks": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649769/learnloop/lessons/python-for-data-analysis/01-setting-up-notebooks.mp4",
+      "publicId": "learnloop/lessons/python-for-data-analysis/01-setting-up-notebooks",
+      "durationSec": 37
+    },
+    "Python basics for analysts": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649771/learnloop/lessons/python-for-data-analysis/02-python-basics-for-analysts.mp4",
+      "publicId": "learnloop/lessons/python-for-data-analysis/02-python-basics-for-analysts",
+      "durationSec": 37
+    },
+    "Loading and cleaning data": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649772/learnloop/lessons/python-for-data-analysis/03-loading-and-cleaning-data.mp4",
+      "publicId": "learnloop/lessons/python-for-data-analysis/03-loading-and-cleaning-data",
+      "durationSec": 36
+    },
+    "Grouping and summarising": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649773/learnloop/lessons/python-for-data-analysis/04-grouping-and-summarising.mp4",
+      "publicId": "learnloop/lessons/python-for-data-analysis/04-grouping-and-summarising",
+      "durationSec": 36
+    },
+    "Charts that make a point": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649775/learnloop/lessons/python-for-data-analysis/05-charts-that-make-a-point.mp4",
+      "publicId": "learnloop/lessons/python-for-data-analysis/05-charts-that-make-a-point",
+      "durationSec": 37
+    },
+    "Mini project walkthrough": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649776/learnloop/lessons/python-for-data-analysis/06-mini-project-walkthrough.mp4",
+      "publicId": "learnloop/lessons/python-for-data-analysis/06-mini-project-walkthrough",
+      "durationSec": 36
+    }
+  },
+  "ui-design-fundamentals": {
+    "Visual hierarchy": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649777/learnloop/lessons/ui-design-fundamentals/01-visual-hierarchy.mp4",
+      "publicId": "learnloop/lessons/ui-design-fundamentals/01-visual-hierarchy",
+      "durationSec": 36
+    },
+    "Spacing systems": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649779/learnloop/lessons/ui-design-fundamentals/02-spacing-systems.mp4",
+      "publicId": "learnloop/lessons/ui-design-fundamentals/02-spacing-systems",
+      "durationSec": 39
+    },
+    "Choosing a palette": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649781/learnloop/lessons/ui-design-fundamentals/03-choosing-a-palette.mp4",
+      "publicId": "learnloop/lessons/ui-design-fundamentals/03-choosing-a-palette",
+      "durationSec": 36
+    },
+    "Typography that reads well": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649782/learnloop/lessons/ui-design-fundamentals/04-typography-that-reads-well.mp4",
+      "publicId": "learnloop/lessons/ui-design-fundamentals/04-typography-that-reads-well",
+      "durationSec": 37
+    },
+    "Login screen makeover": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649783/learnloop/lessons/ui-design-fundamentals/05-login-screen-makeover.mp4",
+      "publicId": "learnloop/lessons/ui-design-fundamentals/05-login-screen-makeover",
+      "durationSec": 36
+    },
+    "Dashboard cleanup": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649784/learnloop/lessons/ui-design-fundamentals/06-dashboard-cleanup.mp4",
+      "publicId": "learnloop/lessons/ui-design-fundamentals/06-dashboard-cleanup",
+      "durationSec": 35
+    }
+  },
+  "freelancing-for-developers": {
+    "Picking a niche": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649786/learnloop/lessons/freelancing-for-developers/01-picking-a-niche.mp4",
+      "publicId": "learnloop/lessons/freelancing-for-developers/01-picking-a-niche",
+      "durationSec": 35
+    },
+    "A portfolio that sells": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649787/learnloop/lessons/freelancing-for-developers/02-a-portfolio-that-sells.mp4",
+      "publicId": "learnloop/lessons/freelancing-for-developers/02-a-portfolio-that-sells",
+      "durationSec": 37
+    },
+    "Pricing with confidence": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649789/learnloop/lessons/freelancing-for-developers/03-pricing-with-confidence.mp4",
+      "publicId": "learnloop/lessons/freelancing-for-developers/03-pricing-with-confidence",
+      "durationSec": 36
+    },
+    "Proposals that convert": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649790/learnloop/lessons/freelancing-for-developers/04-proposals-that-convert.mp4",
+      "publicId": "learnloop/lessons/freelancing-for-developers/04-proposals-that-convert",
+      "durationSec": 37
+    },
+    "Scoping and contracts": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649791/learnloop/lessons/freelancing-for-developers/05-scoping-and-contracts.mp4",
+      "publicId": "learnloop/lessons/freelancing-for-developers/05-scoping-and-contracts",
+      "durationSec": 36
+    },
+    "Keeping clients happy": {
+      "url": "https://res.cloudinary.com/yqxgary5/video/upload/v1796649792/learnloop/lessons/freelancing-for-developers/06-keeping-clients-happy.mp4",
+      "publicId": "learnloop/lessons/freelancing-for-developers/06-keeping-clients-happy",
+      "durationSec": 36
+    }
+  }
+}
