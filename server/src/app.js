@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { errorHandler, notFound } from './middleware/error.js';
+import { authRouter } from './routes/auth.js';
 
 /**
  * @param {object} deps
@@ -28,6 +29,7 @@ export function createApp({ config, mailer, payments, media } = {}) {
 
   const api = express.Router();
   api.get('/health', (req, res) => res.json({ ok: true }));
+  api.use('/auth', authRouter({ isTest: config?.NODE_ENV === 'test' }));
   app.use('/api', api);
 
   app.use(notFound);
