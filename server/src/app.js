@@ -5,6 +5,9 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { errorHandler, notFound } from './middleware/error.js';
 import { authRouter } from './routes/auth.js';
+import { coursesRouter } from './routes/courses.js';
+import { adminCoursesRouter, uploadsRouter } from './routes/admin/courses.js';
+import { requireAuth, requireAdmin, blockDemoWrites } from './middleware/auth.js';
 
 /**
  * @param {object} deps
@@ -30,6 +33,13 @@ export function createApp({ config, mailer, payments, media } = {}) {
   const api = express.Router();
   api.get('/health', (req, res) => res.json({ ok: true }));
   api.use('/auth', authRouter({ isTest: config?.NODE_ENV === 'test' }));
+  api.use('/courses', coursesRouter());
+
+  const admin = express.Router();
+  admin.use(requireAuth, requireAdmin, blockDemoWrites);
+  admin.use('/courses', adminCoursesRouter());
+  admin.use('/uploads', uploadsRouter());
+  api.use('/admin', admin);
   app.use('/api', api);
 
   app.use(notFound);
