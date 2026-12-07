@@ -27,7 +27,8 @@ export function createApp({ config, mailer, payments, media } = {}) {
   app.locals.payments = payments;
   app.locals.media = media;
 
-  app.set('trust proxy', 1); // Render / Vercel sit in front of us
+  // Production: browser → Vercel rewrite → Render proxy → app, so the client IP is 2 hops back.
+  app.set('trust proxy', config?.TRUST_PROXY ?? 1);
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors({ origin: config?.CLIENT_URL, credentials: true }));
@@ -39,7 +40,7 @@ export function createApp({ config, mailer, payments, media } = {}) {
 
   const api = express.Router();
   api.get('/health', (req, res) => res.json({ ok: true }));
-  api.use('/auth', authRouter({ isTest: config?.NODE_ENV === 'test' }));
+  api.use('/auth', authRouter(config));
   api.use('/courses', coursesRouter());
   api.use('/enroll', enrollRouter());
   api.use('/me', meRouter());

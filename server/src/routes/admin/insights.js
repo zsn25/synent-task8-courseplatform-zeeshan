@@ -7,6 +7,12 @@ import { Enrollment } from '../../models/Enrollment.js';
 import { Payment } from '../../models/Payment.js';
 
 const PAGE_SIZE = 20;
+/** Demo admins (public password) must not see real people's emails: "real.person@gmail.com" → "r***@gmail.com". */
+export const maskEmail = (email = '') => {
+  const [local, domain] = email.split('@');
+  return domain ? `${local.charAt(0)}***@${domain}` : '***';
+};
+
 const pageQuery = z.object({ page: z.coerce.number().int().min(1).max(10_000).optional().default(1) });
 
 export function adminInsightsRouter() {
@@ -46,7 +52,8 @@ export function adminInsightsRouter() {
       ]),
       User.countDocuments(),
     ]);
-    res.json({ items, total, page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) });
+    const visible = req.user.isDemo ? items.map((u) => ({ ...u, email: maskEmail(u.email) })) : items;
+    res.json({ items: visible, total, page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) });
   });
 
   router.get('/enrollments', async (req, res) => {
@@ -63,7 +70,7 @@ export function adminInsightsRouter() {
     ]);
     const items = docs.map((e) => ({
       _id: e._id,
-      user: e.user ? { name: e.user.name, email: e.user.email } : null,
+      user: e.user ? { name: e.user.name, email: req.user.isDemo ? maskEmail(e.user.email) : e.user.email } : null,
       course: e.course ? { title: e.course.title, slug: e.course.slug } : null,
       amount: e.payment?.amount ?? 0,
       paymentId: e.payment?.razorpayPaymentId ?? null,

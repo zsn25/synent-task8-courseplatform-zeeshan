@@ -46,14 +46,19 @@ export default function CourseDetail() {
         return navigate(`/learn/${slug}`);
       }
       orderId = data.orderId;
-      const result = await openCheckout({ ...data, title: course.title, user });
+      const result = await openCheckout({
+        ...data,
+        title: course.title,
+        user,
+        onFailedAttempt: (reason) => toast.error(`${reason}. You can try again in the payment window.`),
+      });
       await api.post('/enroll/verify', result);
       toast.success('Payment successful — welcome to the course!');
       navigate(`/learn/${slug}`);
     } catch (err) {
-      if (err?.dismissed || err?.failed) {
-        api.post('/enroll/failed', { orderId, reason: err.dismissed ? 'dismissed' : err.reason }).catch(() => {});
-        toast.error(err.dismissed ? 'Payment cancelled. You have not been charged.' : `Payment failed: ${err.reason}`);
+      if (err?.dismissed) {
+        api.post('/enroll/failed', { orderId, reason: err.lastFailure ?? 'dismissed' }).catch(() => {});
+        toast.error(err.lastFailure ? `Payment failed: ${err.lastFailure}` : 'Payment cancelled. You have not been charged.');
       } else if (errorCode(err) === 'ALREADY_ENROLLED') {
         navigate(`/learn/${slug}`);
       } else {

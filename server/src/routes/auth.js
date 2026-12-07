@@ -1,7 +1,7 @@
 // LearnLoop — /api/auth: register, verify email, login/logout, me, forgot/reset password.
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { z } from 'zod';
 import { User } from '../models/User.js';
 import { AppError } from '../middleware/error.js';
@@ -31,17 +31,32 @@ const schemas = {
 
 const invalidToken = () => new AppError(400, 'TOKEN_INVALID', 'This link is invalid or has expired');
 
-export function authRouter({ isTest }) {
+/**
+ * @param {object} config  app config; AUTH_RATE_LIMIT overrides the per-window limit (tests use a small value)
+ */
+export function authRouter(config = {}) {
   const router = Router();
+  const isTest = config.NODE_ENV === 'test';
+  const limit = config.AUTH_RATE_LIMIT ?? (isTest ? 1000 : 20);
 
-  const loginLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: isTest ? 1000 : 10,
-    standardHeaders: 'draft-7',
-    legacyHeaders: false,
-    handler: (req, res, next) =>
-      next(new AppError(429, 'TOO_MANY_ATTEMPTS', 'Too many attempts. Please wait a few minutes and try again')),
-  });
+  // Separate buckets per action. Keys use the real client IP (see TRUST_PROXY) so evaluators behind
+  // the same proxy don't share a bucket; login is also keyed by email so one account's failures
+  // never lock out another account.
+  const limiter = (name, keyGenerator) =>
+    rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit,
+      standardHeaders: 'draft-7',
+      legacyHeaders: false,
+      keyGenerator: (req) => `${name}:${keyGenerator ? keyGenerator(req) : ipKeyGenerator(req.ip)}`,
+      handler: (req, res, next) =>
+        next(new AppError(429, 'TOO_MANY_ATTEMPTS', 'Too many attempts. Please wait a few minutes and try again')),
+    });
+
+  const emailKey = (req) => `${ipKeyGenerator(req.ip)}:${String(req.body?.email ?? '').trim().toLowerCase()}`;
+  const loginLimiter = limiter('login', emailKey);
+  const registerLimiter = limiter('register');
+  const emailActionLimiter = limiter('email', emailKey);
 
   const link = (req, path, raw) => `${req.app.locals.config.CLIENT_URL}${path}?token=${raw}`;
 
@@ -53,7 +68,7 @@ export function authRouter({ isTest }) {
     await req.app.locals.mailer.send({ type: 'verify', to: user.email, name: user.name, link: link(req, '/verify-email', t.raw) });
   }
 
-  router.post('/register', loginLimiter, async (req, res) => {
+  router.post('/register', registerLimiter, async (req, res) => {
     const body = schemas.register.parse(req.body);
     if (await User.exists({ email: body.email })) {
       throw new AppError(409, 'EMAIL_TAKEN', 'An account with this email already exists');
@@ -82,7 +97,7 @@ export function authRouter({ isTest }) {
     res.json({ ok: true });
   });
 
-  router.post('/resend-verification', loginLimiter, async (req, res) => {
+  router.post('/resend-verification', emailActionLimiter, async (req, res) => {
     const { email: address } = schemas.emailOnly.parse(req.body);
     const user = await User.findOne({ email: address });
     if (user && !user.isVerified) await sendVerification(req, user);
@@ -114,7 +129,7 @@ export function authRouter({ isTest }) {
     res.json({ user: req.user.toPublic() });
   });
 
-  router.post('/forgot-password', loginLimiter, async (req, res) => {
+  router.post('/forgot-password', emailActionLimiter, async (req, res) => {
     const { email: address } = schemas.emailOnly.parse(req.body);
     const user = await User.findOne({ email: address });
     if (user && !user.isDemo) {
