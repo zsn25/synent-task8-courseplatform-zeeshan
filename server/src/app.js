@@ -10,6 +10,8 @@ import { adminCoursesRouter, uploadsRouter } from './routes/admin/courses.js';
 import { requireAuth, requireAdmin, blockDemoWrites } from './middleware/auth.js';
 import { enrollRouter } from './routes/enroll.js';
 import { webhooksRouter } from './routes/webhooks.js';
+import { learnRouter, meRouter } from './routes/learn.js';
+import { adminInsightsRouter } from './routes/admin/insights.js';
 
 /**
  * @param {object} deps
@@ -40,11 +42,14 @@ export function createApp({ config, mailer, payments, media } = {}) {
   api.use('/auth', authRouter({ isTest: config?.NODE_ENV === 'test' }));
   api.use('/courses', coursesRouter());
   api.use('/enroll', enrollRouter());
+  api.use('/me', meRouter());
+  api.use('/learn', learnRouter());
 
   const admin = express.Router();
   admin.use(requireAuth, requireAdmin, blockDemoWrites);
   admin.use('/courses', adminCoursesRouter());
   admin.use('/uploads', uploadsRouter());
+  admin.use('/', adminInsightsRouter());
   api.use('/admin', admin);
   app.use('/api', api);
 
