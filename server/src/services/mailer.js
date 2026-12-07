@@ -27,7 +27,17 @@ export function createMailer(config) {
   };
 }
 
-/** In-memory mailer for tests and local runs without SMTP. */
+/** Development mailer: prints the email's link to the console instead of sending it. */
+export function consoleMailer() {
+  return {
+    async send(message) {
+      const { subject } = templates[message.type](message);
+      console.log(`[dev-mail] to=${message.to} | ${subject} | ${message.link ?? ''}`);
+    },
+  };
+}
+
+/** In-memory mailer for tests. */
 export function fakeMailer() {
   const sent = [];
   return {

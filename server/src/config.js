@@ -2,9 +2,11 @@
 import { z } from 'zod';
 
 const isTest = process.env.NODE_ENV === 'test';
+const isProd = process.env.NODE_ENV === 'production';
 
-// In tests, external services are faked, so their keys are optional.
-const external = (schema) => (isTest ? schema.optional() : schema);
+// External service keys are required in production. In development/test they are optional and
+// missing services are replaced by local fakes (see server.js).
+const external = (schema) => (isProd ? schema : schema.optional());
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
