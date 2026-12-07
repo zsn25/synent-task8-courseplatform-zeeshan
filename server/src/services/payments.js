@@ -1,6 +1,6 @@
 // LearnLoop — Razorpay (test mode): create orders and verify checkout + webhook signatures.
 import crypto from 'node:crypto';
-import Razorpay from 'razorpay';
+import { AppError } from '../middleware/error.js';
 
 const hmac = (secret, data) => crypto.createHmac('sha256', secret).update(data).digest('hex');
 
@@ -23,13 +23,35 @@ function signers({ keySecret, webhookSecret }) {
   };
 }
 
-export function createPayments(config) {
-  const client = new Razorpay({ key_id: config.RAZORPAY_KEY_ID, key_secret: config.RAZORPAY_KEY_SECRET });
+const providerError = (detail) => {
+  if (process.env.NODE_ENV !== 'test') console.error('[razorpay] order creation failed:', detail);
+  return new AppError(502, 'PAYMENT_PROVIDER_ERROR', 'Could not start the payment right now. Please try again in a moment');
+};
+
+/**
+ * Talks to the Razorpay Orders API directly over HTTPS (no SDK), so failures surface as clear errors.
+ * @param {object} config
+ * @param {{ fetchImpl?: typeof fetch }} [deps]
+ */
+export function createPayments(config, { fetchImpl = (...a) => fetch(...a) } = {}) {
+  const auth = `Basic ${Buffer.from(`${config.RAZORPAY_KEY_ID}:${config.RAZORPAY_KEY_SECRET}`).toString('base64')}`;
   return {
     keyId: config.RAZORPAY_KEY_ID,
     async createOrder({ amount, receipt, notes }) {
-      const order = await client.orders.create({ amount, currency: 'INR', receipt, notes });
-      return { id: order.id, amount: order.amount, currency: order.currency };
+      let res;
+      try {
+        res = await fetchImpl('https://api.razorpay.com/v1/orders', {
+          method: 'POST',
+          headers: { Authorization: auth, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount, currency: 'INR', receipt, notes }),
+          signal: AbortSignal.timeout(20_000),
+        });
+      } catch (err) {
+        throw providerError(`${err.name}: ${err.message}${err.cause ? ` (${err.cause.code ?? err.cause.message})` : ''}`);
+      }
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw providerError(`HTTP ${res.status}: ${body?.error?.description ?? 'unknown error'}`);
+      return { id: body.id, amount: body.amount, currency: body.currency };
     },
     ...signers({ keySecret: config.RAZORPAY_KEY_SECRET, webhookSecret: config.RAZORPAY_WEBHOOK_SECRET }),
   };
